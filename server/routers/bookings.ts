@@ -47,7 +47,9 @@ export const bookingsRouter = new Hono().post(
       return c.json(
         {
           error: 'VALIDATION_ERROR',
-          fields: { spaceId: ['No space with this id'] },
+          fields: {
+            spaceId: ['This space is no longer available. Choose another.'],
+          },
         },
         400
       )

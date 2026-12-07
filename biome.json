@@ -7,6 +7,7 @@
       "!node_modules",
       "!**/.next",
       "!server/db/migrations",
+      "!components/ui",
       "!**/*.md"
     ]
   },
@@ -17,14 +18,30 @@
     "lineEnding": "lf",
     "lineWidth": 80
   },
-  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
   "linter": {
     "enabled": true,
-    "domains": { "next": "recommended", "react": "recommended" },
+    "domains": {
+      "next": "recommended",
+      "react": "recommended"
+    },
     "rules": {
-      "correctness": { "noUnusedImports": "error" },
-      "style": { "noNonNullAssertion": "off" },
-      "suspicious": { "noExplicitAny": "error", "noDoubleEquals": "error" }
+      "correctness": {
+        "noUnusedImports": "error"
+      },
+      "style": {
+        "noNonNullAssertion": "off"
+      },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noDoubleEquals": "error"
+      }
     }
   },
   "javascript": {
@@ -37,7 +54,18 @@
   "overrides": [
     {
       "includes": ["**/*.ts", "**/*.tsx"],
-      "linter": { "rules": { "style": { "useImportType": "error" } } }
+      "linter": {
+        "rules": {
+          "style": {
+            "useImportType": "error"
+          }
+        }
+      }
     }
-  ]
+  ],
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
 }
