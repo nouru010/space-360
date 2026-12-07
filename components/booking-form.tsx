@@ -27,7 +27,12 @@ import {
 } from '@/components/ui/select'
 import { api } from '@/lib/api-client'
 
-type BookingInput = { spaceId: string; date: string; email: string }
+type BookingInput = {
+  spaceId: string
+  date: string
+  email: string
+  name: string
+}
 type FieldName = keyof BookingInput
 type FieldErrors = Partial<Record<FieldName, string[]>>
 
@@ -56,6 +61,7 @@ export function BookingForm() {
   const [spaceId, setSpaceId] = useState('')
   const [date, setDate] = useState('')
   const [email, setEmail] = useState('')
+  const [name, setName] = useState('')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
 
   const spacesQuery = useQuery({
@@ -94,7 +100,7 @@ export function BookingForm() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    booking.mutate({ spaceId, date, email })
+    booking.mutate({ spaceId, date, email, name })
   }
 
   function bookAnother() {
@@ -125,6 +131,12 @@ export function BookingForm() {
           <CardDescription>See you at reception.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-1 text-sm">
+          {booking.data.name && (
+            <p>
+              <span className="text-muted-foreground">Name:</span>{' '}
+              {booking.data.name}
+            </p>
+          )}
           <p>
             <span className="text-muted-foreground">Space:</span>{' '}
             {space?.name ?? 'Your space'}
@@ -158,6 +170,25 @@ export function BookingForm() {
       <CardContent>
         <form id="booking-form" onSubmit={onSubmit} noValidate>
           <FieldGroup>
+            <Field data-invalid={!!fieldErrors.name}>
+              <FieldLabel htmlFor="name">
+                Full name
+                <span className="font-normal text-muted-foreground">
+                  (optional)
+                </span>
+              </FieldLabel>
+              <Input
+                id="name"
+                autoComplete="name"
+                placeholder="So reception can greet you"
+                maxLength={100}
+                value={name}
+                onChange={(e) => edit('name', setName)(e.target.value)}
+                aria-invalid={!!fieldErrors.name}
+              />
+              <FieldError errors={errorsFor(fieldErrors.name)} />
+            </Field>
+
             <Field data-invalid={!!fieldErrors.email}>
               <FieldLabel htmlFor="email">Email</FieldLabel>
               <Input

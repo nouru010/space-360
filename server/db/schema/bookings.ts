@@ -13,6 +13,11 @@ export const bookings = pgTable(
     // A calendar day with no time or timezone: 'YYYY-MM-DD'
     date: date('date', { mode: 'string' }).notNull(),
     email: text('email').notNull(),
+    // Nullable on purpose. A real subscriber can exist without it: the email
+    // already identifies them, and a walk-in booked by reception may give no
+    // name. NOT NULL would also force a made-up default onto every booking
+    // saved before this column existed, which is invented data.
+    name: text('name'),
     ...timestamps,
   },
   // The capacity check counts bookings per space per day: index that lookup

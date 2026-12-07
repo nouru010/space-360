@@ -19,7 +19,7 @@ export const bookingsRouter = new Hono().post(
     }
   }),
   async (c) => {
-    const { spaceId, date, email } = c.req.valid('json')
+    const { spaceId, date, email, name } = c.req.valid('json')
 
     const outcome = await db.transaction(async (tx) => {
       // Lock the space row so two requests for the last seat run one after the other
@@ -38,7 +38,7 @@ export const bookingsRouter = new Hono().post(
 
       const [booking] = await tx
         .insert(bookings)
-        .values({ spaceId, date, email })
+        .values({ spaceId, date, email, name })
         .returning()
       return { status: 'created' as const, booking }
     })
