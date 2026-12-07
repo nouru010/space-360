@@ -14,7 +14,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node --env-file=.env lib/scripts/db-seed.mjs",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "test:last-seat": "node --env-file=.env lib/scripts/last-seat-test.mjs"
   },
   "dependencies": {
     "@hono/zod-validator": "^0.9.1",
